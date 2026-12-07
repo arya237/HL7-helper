@@ -1,10 +1,10 @@
-interface SegmentInfo{
+export interface SegmentInfo{
     id: string;
     name: string;
     purpose: string;
 }
 
-const segments: SegmentInfo[] = [
+export const segments: SegmentInfo[] = [
     {   
         id: "MSH",
         name: "Message Header",
