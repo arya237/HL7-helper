@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { segments } from "./data/segment.js";
+import { parseHL7Message } from "./utils/hl7-parser.js";
 
 const server = new McpServer({
     "name": "hl7-helper",
@@ -46,6 +47,52 @@ server.registerTool(
                 },
             ],
         };
+    }
+);
+
+server.registerTool(
+    "summarise_message",
+    {
+        title: "Summarise HL7 Message",
+        description: "Summarises an HL7v2 message by extracting its message type and counting its segments.",
+        inputSchema: {
+            message: z.string().describe("Complete HL7v2 message text"),
+        },
+        outputSchema: {
+            messageType: z.string(),
+            segmentCounts: z.record(z.string(), z.number()),
+        },
+    },
+    async ({ message }) => {
+        try {
+            const result = parseHL7Message(message);
+
+            return {
+                content: [
+                    {
+                        type: "text" as const,
+                        text: JSON.stringify(result, null, 2),
+                    },
+                ],
+                structuredContent: {
+                    messageType: result.messageType,
+                    segmentCounts: result.segmentCounts,
+                },
+            };
+
+        } catch (error) {
+            return {
+                content: [
+                    {
+                        type: "text" as const,
+                        text: error instanceof Error
+                            ? error.message
+                            : "Failed to parse HL7 message",
+                    },
+                ],
+                isError: true,
+            };
+        }
     }
 );
 
