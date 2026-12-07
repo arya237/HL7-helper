@@ -49,5 +49,7 @@ server.registerTool(
     }
 );
 
+console.error("HL7 Helper Server started");
+
 await server.connect(transport)
 
