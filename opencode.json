@@ -1,0 +1,14 @@
+{
+  "mcp": {
+    "servers": {
+      "hl7-helper": {
+        "type": "local",
+        "command": [
+          "npx",
+          "tsx",
+          "src/server.ts"
+        ]
+      }
+    }
+  }
+}
