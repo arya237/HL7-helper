@@ -96,6 +96,25 @@ server.registerTool(
     }
 );
 
+server.registerResource(
+    "hl7-segments",
+    "hl7://segments",
+    {
+        title: "HL7 Segments Reference",
+        description: "A reference table of supported HL7v2 segments.",
+        mimeType: "application/json",
+    },
+    async (uri) => ({
+        contents: [
+            {
+                uri: uri.href,
+                mimeType: "application/json",
+                text: JSON.stringify(segments, null, 2),
+            },
+        ],
+    })
+);
+
 console.error("HL7 Helper Server started");
 
 await server.connect(transport)
